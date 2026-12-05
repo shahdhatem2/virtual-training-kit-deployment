@@ -49,6 +49,7 @@ function App() {
   const [activePage, setActivePage] = useState(
   () => localStorage.getItem('activePage') || 'Dashboard'
 )
+const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [quizUnlocked, setQuizUnlocked] = useState(false)
   const [quizPassed, setQuizPassed] = useState(() => {
   const savedResults = JSON.parse(
@@ -642,7 +643,15 @@ const progressPercentage = (completedItems / checkedItems.length) * 100
     <div className="min-h-screen bg-slate-100 text-slate-800">
 
       {/* SIDEBAR */}
-      <aside className="fixed left-0 top-0 flex h-screen w-64 flex-col bg-slate-950 px-5 py-7 text-white">
+     <aside className={`fixed left-0 top-0 z-50 h-screen w-64 flex-col bg-slate-950 px-5 py-7 text-white ${
+  mobileMenuOpen ? 'flex' : 'hidden'
+} md:flex`}>
+  <button
+  onClick={() => setMobileMenuOpen(false)}
+  className="mb-4 self-end text-2xl text-white md:hidden"
+>
+  ✕
+</button>
         <div className="mb-12 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-2xl font-bold">
             V
@@ -787,10 +796,16 @@ const progressPercentage = (completedItems / checkedItems.length) * 100
       </aside>
 
       {/* MAIN CONTENT */}
-      <main className="ml-64 min-h-screen">
+      <main className="min-h-screen md:ml-64 w-full">
 
         {/* HEADER */}
-        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-8 py-5">
+        <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 bg-white px-4 py-4 sm:px-8 sm:py-5">
+          <button
+  onClick={() => setMobileMenuOpen(true)}
+  className="w-fit rounded-lg bg-slate-900 px-4 py-2 text-white md:hidden"
+>
+  ☰ Menu
+</button>
           <div>
             <p className="text-xs uppercase tracking-wider text-slate-400">
               Workspace / {selectedProtocol || 'Overview'}
@@ -807,7 +822,7 @@ const progressPercentage = (completedItems / checkedItems.length) * 100
           </div>
         </header>
 
-        <div className="p-8">
+        <div className="p-4 sm:p-8">
 
           {activePage === 'Results' ? (
   <>
